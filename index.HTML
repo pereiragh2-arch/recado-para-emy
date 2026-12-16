@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
+<title>Um comunicado muito importante</title>
+<style>
+:root{--bg:#090812;--pink:#ff3d81;--violet:#9b5cff;--cyan:#65e8ff;--white:#f7f2ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 10%,#241338 0%,#0d0b19 45%,#05050a 100%);color:var(--white);font-family:Inter,system-ui,Segoe UI,sans-serif}
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.scanlines{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.12;background:repeating-linear-gradient(transparent 0 3px,#fff 4px,transparent 5px)}
+.wrap{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;padding:32px 18px}
+.panel{width:min(850px,100%);padding:clamp(24px,6vw,58px);border:1px solid #ffffff24;border-radius:28px;background:linear-gradient(145deg,#171225dd,#0c0b16ee);box-shadow:0 0 80px #9b5cff20,inset 0 1px #ffffff18;backdrop-filter:blur(18px);text-align:center;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:-2px;background:conic-gradient(from 0deg,transparent 0 30%,#ff3d8170,#9b5cff80,transparent 70%);filter:blur(28px);opacity:.35;z-index:-1;animation:spin 12s linear infinite}
+.kicker{font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+h1{font-size:clamp(2.2rem,8vw,5.7rem);line-height:.95;letter-spacing:-.07em;margin:0 auto 22px;text-transform:uppercase;text-shadow:0 0 28px #ff3d8155}
+h1 span{display:block;color:var(--pink);text-shadow:3px 3px 0 #7130a8,0 0 32px #ff3d8170;animation:flicker 4s infinite}
+.subtitle{max-width:590px;margin:0 auto 30px;color:#c9c1d8;line-height:1.7}
+.stamp{display:inline-block;padding:9px 16px;border:1px solid #ff3d8177;border-radius:999px;color:#ff8eb4;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:28px}
+.message{font-size:clamp(1.25rem,4vw,2.2rem);font-weight:900;line-height:1.2;margin:12px 0 28px}
+.message strong{color:var(--pink);display:block;font-size:1.22em;margin-top:8px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+button{border:0;border-radius:14px;padding:14px 21px;font-weight:800;letter-spacing:.04em;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-3px) scale(1.03)}
+.primary{background:linear-gradient(110deg,var(--pink),#a34dff);color:white;box-shadow:0 8px 28px #ff3d8140}
+.secondary{background:#ffffff0b;color:#ded6eb;border:1px solid #ffffff28}
+#reply{min-height:28px;margin:22px 0 0;color:var(--cyan);font-weight:700}
+.footer{margin-top:35px;color:#756d83;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.counter{font-variant-numeric:tabular-nums;color:#9e91b5}
+.glitch{animation:glitch .35s steps(2) 2}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flicker{0%,94%,100%{opacity:1}95%{opacity:.45}97%{opacity:.8}}
+@keyframes glitch{0%{transform:translate(0)}25%{transform:translate(4px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,1px)}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="scanlines"></div>
+<main class="wrap">
+<section class="panel" id="panel">
+<p class="kicker">✦ comunicado oficial do universo ✦</p>
+<div class="stamp">documento extremamente desnecessário · nº 001</div>
+<h1>Emy,<span>atenção.</span></h1>
+<p class="subtitle">Após uma análise minuciosa, três reuniões imaginárias e uma quantidade preocupante de paciência, chegamos a uma conclusão definitiva.</p>
+<div class="message">EMY, VAI <strong>TOMAR NO CU.</strong></div>
+<p class="subtitle">Sem mais delongas. A decisão foi tomada, registrada em ata e aprovada por unanimidade pelo conselho dos absolutamente sem paciência.</p>
+<div class="actions">
+<button class="primary" id="confirm">ENTENDI O RECADO</button>
+<button class="secondary" id="chaos">ATIVAR O CAOS</button>
+</div>
+<p id="reply" aria-live="polite"></p>
+<div class="footer">transmissão encerrada · <span class="counter" id="clock">00:00:00</span></div>
+</section>
+</main>
+<script>
+const canvas=document.querySelector('#stars'),ctx=canvas.getContext('2d');
+let w,h,stars=[];
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(180,Math.floor(innerWidth/6))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.25,a:Math.random(),s:Math.random()*.012+.003}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){s.a+=s.s;if(s.a>1||s.a<0)s.s*=-1;ctx.globalAlpha=Math.max(.12,Math.min(1,s.a));ctx.fillStyle='#e8dfff';ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+let seconds=0;setInterval(()=>{seconds++;document.querySelector('#clock').textContent=new Date(seconds*1000).toISOString().slice(11,19)},1000);
+document.querySelector('#confirm').addEventListener('click',()=>{document.querySelector('#reply').textContent='Protocolo concluído. Que a mensagem encontre seu destino.';document.querySelector('#panel').classList.add('glitch');setTimeout(()=>document.querySelector('#panel').classList.remove('glitch'),800)});
+document.querySelector('#chaos').addEventListener('click',()=>{document.body.animate([{filter:'hue-rotate(0deg)'},{filter:'hue-rotate(150deg)'},{filter:'hue-rotate(0deg)'}],{duration:900});document.querySelector('#reply').textContent='MODO CAOS ATIVADO. A paciência foi oficialmente desinstalada.';for(let i=0;i<18;i++){const e=document.createElement('div');e.textContent=['✦','★','!','×'][i%4];Object.assign(e.style,{position:'fixed',left:Math.random()*100+'vw',top:'-30px',zIndex:9,color:['#ff3d81','#65e8ff','#9b5cff'][i%3],fontSize:(18+Math.random()*28)+'px',pointerEvents:'none',transition:'transform 2s linear, opacity 2s'});document.body.append(e);requestAnimationFrame(()=>{e.style.transform=`translateY(${innerHeight+80}px) rotate(${Math.random()*500}deg)`;e.style.opacity='0'});setTimeout(()=>e.remove(),2200)}});
+</script>
+</body>
+</html>
